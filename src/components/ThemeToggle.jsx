@@ -32,11 +32,21 @@ export const ThemeToggle = () =>{
     }
 
     return (
-    <button onClick={toggleTheme} className={cn("fixed max-sm:hidden top-5 right-5 z-50 p-2 rounded-full transition-colors duration-300",
-        "focus:outline-hidden"
-    )}>
-        
-{isDarkMode ? <Sun className="h-6 w-6 text-yellow-300" /> : <Moon className="h-6 w-6 text-blue-300"/>}
+    <button 
+        onClick={toggleTheme} 
+        className={cn(
+            "fixed top-4 right-4 sm:top-5 sm:right-5 z-50 p-2.5 sm:p-2 rounded-full transition-colors duration-300",
+            "bg-background/80 backdrop-blur-sm border border-border shadow-lg",
+            "hover:bg-background/90 active:scale-95",
+            "focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+        )}
+        aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+    >
+        {isDarkMode ? (
+            <Sun className="h-5 w-5 sm:h-6 sm:w-6 text-yellow-500" />
+        ) : (
+            <Moon className="h-5 w-5 sm:h-6 sm:w-6 text-blue-500" />
+        )}
     </button>
     );
 };

@@ -7,7 +7,7 @@ export const About = () =>{
     
     return (
         <section id="about" className="py-24 px-4 relative">
-            <div ref={ref} className={cn("container mx-auto-max-w-5xl transition-all duration-1000", 
+            <div ref={ref} className={cn("container mx-auto max-w-5xl transition-all duration-1000", 
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
             )}>
                 <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
