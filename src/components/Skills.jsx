@@ -1,5 +1,6 @@
 import { useState } from "react";
 import {cn} from "../lib/utils"
+import { useScrollAnimation } from "../hooks/useScrollAnimation"
 
 const my_skills = [
     {name:"HTML/CSS",level:95,category:"frontend"},
@@ -23,10 +24,13 @@ const categories = ["all","frontend","languages","tools","datascience-mL"];
 
 export const Skills = () => {
     const [activeCategory, setActiveCategory] = useState("all");
+    const [ref, isVisible] = useScrollAnimation({ threshold: 0.1 });
 
     const filteredSkills = my_skills.filter((skill) => activeCategory==="all" || skill.category === activeCategory);
     return <section id="skills" className="py-24 px-4 relative bg-secondary">
-        <div className="container mx-auto max-w-5xl">
+        <div ref={ref} className={cn("container mx-auto max-w-5xl transition-all duration-1000", 
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+        )}>
             <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">My <span className="text-primary">Skills</span></h2>
         <div className="flex flex-wrap justify-center gap-4 mb-12">
             {categories.map((category,key)=>(

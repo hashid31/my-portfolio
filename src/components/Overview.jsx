@@ -16,7 +16,21 @@ With a background in Information Technology, I love turning ideas into scalable 
 When I’m not working, you’ll find me sketching, or sipping tea over a good book.                </p>
 
                 <div className="opacity-0 animate-fade-in-delay-4 pt-4">
-                    <a href="#projects" className="cosmic-button">
+                    <a 
+                        href="#projects" 
+                        className="cosmic-button"
+                        onClick={(e) => {
+                            e.preventDefault();
+                            const targetElement = document.getElementById('projects');
+                            if (targetElement) {
+                                const offsetTop = targetElement.offsetTop - 80;
+                                window.scrollTo({
+                                    top: offsetTop,
+                                    behavior: 'smooth'
+                                });
+                            }
+                        }}
+                    >
                         View my work
                     </a>
                 </div>
